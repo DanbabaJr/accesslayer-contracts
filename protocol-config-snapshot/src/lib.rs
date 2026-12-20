@@ -158,10 +158,15 @@ pub enum DataKey {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(u32)]
 pub enum SnapshotError {
+    /// The protocol configuration snapshot has already been initialized.
     AlreadyInitialized = 1,
+    /// The protocol configuration snapshot has not been initialized yet.
     NotInitialized = 2,
+    /// The caller is not authorized to perform this snapshot operation.
     Unauthorized = 3,
+    /// The requested ledger is older than the latest accepted snapshot ledger.
     StaleLedger = 4,
+    /// The supplied source configuration is invalid or internally inconsistent.
     InvalidSourceConfig = 5,
 }
 
